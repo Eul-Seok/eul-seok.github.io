@@ -1,402 +1,110 @@
 <!DOCTYPE html>
 <html lang="ko">
-    <head>
-        <!-- Google tag (gtag.js) -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-BV65H1BYK0"></script>
-        <script>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-        
-          gtag('config', 'G-BV65H1BYK0');
-        </script>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="게임 개발자 홍을석의 이력서입니다." />
-        <meta name="author" content="홍을석" />
-        <title>게임 개발자 '홍을석'</title>
-        <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
-        <!-- Font Awesome icons (free version)-->
-        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
-        <!-- Google fonts-->
-        <link href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:500,700" rel="stylesheet" type="text/css" />
-        <link href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i" rel="stylesheet" type="text/css" />
-        <!-- Core theme CSS (includes Bootstrap)-->
-        <link href="css/styles.css?v=20250825_1" rel="stylesheet" />
-    </head>
-    <body id="page-top">
-        <!-- Navigation-->
-        <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
-            <a class="navbar-brand js-scroll-trigger" href="#page-top">
-                <span class="d-block d-lg-none">홍을석</span>
-                <span class="d-none d-lg-block"><img class="img-fluid img-profile rounded-circle mx-auto mb-2" src="assets/img/profile.jpg" alt="프로필 사진" /></span>
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
-            <div class="collapse navbar-collapse" id="navbarResponsive">
-                <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#experience">Experience</a></li>
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#projects">Projects</a></li>
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#education">Education</a></li>
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#skills">Skills</a></li>
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#additional_experience">Additional Experience</a></li>
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#vision-goal">Vision&Goal</a></li>
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#publications">publications</a></li>
-                </ul>
-            </div>
-        </nav>
-        <!-- Page Content-->
-        <div class="container-fluid p-0">
-            <!-- About-->
-            <section class="resume-section" id="about">
-                <div class="resume-section-content">
-                    <h1 class="mb-3">
-                        홍을석
-                    </h1>
-                    <div class="subheading mb-5">
-                        게임 클라이언트 개발자
-                    </div>
-                    <p class="lead mb-5">
-                        C++와 Unreal Engine 기반의 3년차 게임 클라이언트 개발자입니다. <strong>대규모 MMORPG 개발 경험</strong>을 바탕으로, 자동 전투, 레이드, 게임 내 필드맵 및 미니맵 등 다양한 인터랙티브 UI를 설계하고 구현하였습니다.<br>
-                        또한, <strong>재사용성과 확장성</strong>을 고려한 UI 설계와 AI 도구를 활용해 <strong>개발 생산성 향상</strong>에도 힘쓰고 있으며, 회사와 팀에 도움이 되는 효율적인 개발 문화를 중요하게 생각합니다.
-                        적극적으로 소통하고 협업하여 더 나은 결과를 만들어내기 위해 항상 노력하고 있습니다.
-                    </p>
-                    <div class="social-icons">
-                        <a class="social-icon" href="https://github.com/Eul-Seok" target="_blank"><i class="fab fa-github"></i></a>
-                        <a class="social-icon" href="https://www.linkedin.com/in/eul-seok/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                    </div>
-                </div>
-            </section>
-            <hr class="m-0" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RunStack — GPS Running Tracker &amp; Share Studio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1018;
+      --card: #141c29;
+      --border: #253247;
+      --text: #eef3fa;
+      --muted: #9eb0c7;
+      --accent: #00e676;
+      --cyan: #22d3ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: radial-gradient(circle at top, #132136 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(0, 230, 118, 0.14);
+      border: 1px solid rgba(0, 230, 118, 0.45);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    h1 { font-size: 36px; margin: 16px 0 8px; letter-spacing: -0.02em; }
+    .lead { color: var(--muted); font-size: 17px; margin-bottom: 28px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    h2 { margin: 0 0 10px; font-size: 19px; }
+    ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+    li { margin-bottom: 6px; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    a.btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      background: var(--accent);
+      color: #05140c;
+    }
+    a.btn.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
+    a { color: var(--cyan); }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">RunStack · Android Running Tracker</span>
+    <h1>RunStack</h1>
+    <p class="lead">
+      실시간 GPS 러닝 경로 측정, 해발고도(MSL)·기압계 기반 고도 분석, 1km 구간 스플릿, 그리고 인증샷 스튜디오를 제공하는 안드로이드 러닝 트래커 앱입니다.
+    </p>
 
-            <!-- Experience-->
-            <section class="resume-section" id="experience">
-                <div class="resume-section-content">
-                    <h2 class="mb-5">Experience</h2>
-                    <div class="d-flex flex-column flex-md-row align-items-start mb-5 gap-md-5 gap-3">
-                        <!-- Company Info -->
-                        <div>
-                            <h3 class="mb-0">블루포션게임즈</h3>
-                            <a href="https://bluepotion.co.kr/" class="mb-2 d-block">https://bluepotion.co.kr/</a>
-                            <div class="subheading mb-0">Unreal5를 이용한 클라이언트 개발자</div>
-                            <div class="text-primary mb-2">(2023.09.18 ~ 2025.09.25)</div>
-                            <a class="btn btn-outline-primary mt-2" href="/projects/projectR/" role="button">상세 경력 기술서 보기 <i class="fas fa-external-link-alt fa-sm"></i></a>
-                        </div>
-                        <!-- Project Experience -->
-                        <div class="w-100">
-                            <h4 class="soft-subheading mb-2">프로젝트 R <a href="https://www.youtube.com/watch?v=slBGNvYOWIA" target="_blank"><i class="fas fa-link"></i></a></h4>
-                            <p class="mb-5">
-                                크로스플랫폼(PC 및 모바일) 기반의 대규모 MMORPG ‘프로젝트 R’ 개발팀에서 클라이언트 프로그래머로 참여하여 리니지 라이크 장르의 핵심 시스템 구축과 최적화를 주도했습니다. 
-                                본 프로젝트는 <strong>C++</strong>와 <strong>언리얼 엔진 5</strong>를 기반으로 개발되었습니다.
-                            </p>
-                            <h3 class="soft-subheading mb-2">주요 역할 및 기여 사항</h3>
-                            <div class="accordion" id="experienceAccordion">
-                                <div class="accordion-item">
-                                    <h2 class="accordion-header" id="headingOne">
-                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
-                                            <strong>전투 시스템 설계 및 개선</strong>
-                                        </button>
-                                    </h2>
-                                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne"> <!--하나만 펼쳐지도록 하려면 data-bs-parent="#experienceAccordion" 를 각각에 추가-->
-                                        <div class="accordion-body">
-                                            <ul>
-                                                <li>State Machine 패턴 적용으로 <strong>전투 프로세스 구조 재편 및 안정성 강화</strong></li>
-                                                <li><strong>자동 전투 시스템</strong> 직접 개발로 편의성 및 몰입도 향상</li>
-                                                <li>콤보 스킬, 퀵슬롯, 스캔 시스템 구현으로 전투 핵심 기능 고도화</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="accordion-item">
-                                    <h2 class="accordion-header" id="headingTwo">
-                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                                            <strong>개발 효율성 및 아키텍처 개선</strong>
-                                        </button>
-                                    </h2>
-                                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo">
-                                        <div class="accordion-body">
-                                            <ul>
-                                                <li>MVVM 구조·공통 UI 컴포넌트 도입으로 코드 재사용 및 <strong>생산성 향상</strong></li>
-                                                <li>AI 스크립트 자동 생성 도구로 서버 패킷·데이터 <strong>작업 시간 50% 단축</strong></li>
-                                                <li>콘텐츠 스케줄 관리 시스템 구축으로 운영 <strong>안정성 확보</strong></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="accordion-item">
-                                    <h2 class="accordion-header" id="headingThree">
-                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-                                            <strong>게임 안정성 및 최적화 기여</strong>
-                                        </button>
-                                    </h2>
-                                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree">
-                                        <div class="accordion-body">
-                                            <ul>
-                                                <li>메모리 누수·댕글링 포인터 버그 수정으로 <strong>안정성·성능 대폭 개선</strong></li>
-                                                <li>미니맵 <strong>이벤트 기반 업데이트 전환</strong>으로 <strong>CPU 부하 개선</strong></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="accordion-item">
-                                    <h2 class="accordion-header" id="headingFour">
-                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
-                                            <strong>다양한 콘텐츠 시스템 구현</strong>
-                                        </button>
-                                    </h2>
-                                    <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour">
-                                        <div class="accordion-body">
-                                            <ul>
-                                                <li>월드맵·필드맵·미니맵 UI 개발로 시각 퀄리티 및 UX 개선</li>
-                                                <li>레이드 던전 콘텐츠 구조 모듈화로 <strong>재사용성 극대화</strong></li>
-                                                <li>결투·업적·시즌패스·우편·소환 상점 등 <strong>방대한 콘텐츠 개발</strong></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <hr class="m-0" />
+    <section class="card">
+      <h2>주요 기능 · Key Features</h2>
+      <ul>
+        <li>실시간 GPS 및 백그라운드 러닝 기록 (거리, 시간, 페이스, 케이던스, 구간 스플릿)</li>
+        <li>해발고도(MSL) 보정 및 기압계 센서 결합 고도 상승량 분석</li>
+        <li>Google 계정 연동 기반 사용자 프로필 및 멤버십 상태 동기화</li>
+        <li>투명 러닝 스티커 및 포토 카드 인증샷 스튜디오</li>
+      </ul>
+    </section>
 
-            <!-- Projects -->
-            <section class="resume-section" id="projects">
-                <div class="resume-section-content">
-                    <h2 class="mb-5">Projects</h2>
+    <section class="card">
+      <h2>앱 정보 · App Information</h2>
+      <ul>
+        <li>앱 이름 (App Name): RunStack</li>
+        <li>패키지 ID (Package ID): <code>com.aistudio.runstack.rxvn</code></li>
+        <li>문의 이메일 (Support Email): <a href="mailto:ghddmftjr@gmail.com">ghddmftjr@gmail.com</a></li>
+      </ul>
+    </section>
 
-                    <h3 class="mb-2">Company Projects</h3>
-                    <div class="row">
-                        <!-- Project R -->
-                        <div class="col-md-6">
-                            <div class="card card-hover" onclick="location.href='projects/projectR/index.html'" style="cursor: pointer;">
-                                <img src="assets/img/ProjectR.png" class="card-img-top" alt="Project R">
-                                <div class="card-body">
-                                    <h4 class="card-title mb-0">Project R</h4>
-                                    <p class="card-text"><small class="text-muted">Date: 2023.09 ~ 2025.09.25</small></p>
-                                    <p class="card-text">
-                                        크로스플랫폼(PC, Mobile)을 지원하는 리니지 라이크의 대규모 MMORPG 프로젝트입니다.</br>
-                                        <span class="badge bg-secondary mt-4">MMORPG</span>
-                                        <span class="badge bg-secondary">C++</span>
-                                        <span class="badge bg-secondary">UnrealEngine5</span>
-                                    </p>    
-                                </div>
-                            </div>
-                            <!-- <div class="mt-2">
-                                <a href="ProjectR.pdf" class="btn btn-outline-secondary btn-sm" download>📄 PDF 다운로드</a>
-                            </div> -->
-                        </div>
+    <div class="links">
+      <a class="btn" href="./privacy.html">개인정보처리방침 (Privacy Policy)</a>
+      <a class="btn secondary" href="./terms.html">서비스 이용약관 (Terms of Service)</a>
+    </div>
 
-                    </div>
-
-                    <h3 class="mb-2 mt-5">Personal Projects</h3>
-                    <div class="row">
-                        <!-- Portfolio 1 -->
-                        <div class="col-md-4">
-                            <div class="card card-hover" onclick="window.open('https://www.notion.so/hongeulseok/3D-RPG-0a47e87d8303413a9a10fa44fce487ab?source=copy_link')" style="cursor: pointer;">
-                                <img src="assets/img/portfolio1.webp" class="card-img-top" alt="Portfolio 1">
-                                <div class="card-body">
-                                    <h4 class="card-title mb-0">Portfolio 1</h4>
-                                    <p class="card-text"><small class="text-muted">Date: 2023.04 ~ 2023.07</small></p>
-                                    <p class="card-text">
-                                        첫 게임 포트폴리오 프로젝트로서, 다양한 기능을 직접 구현하며 게임 개발 전반에 대한 이해를 높이는 데 중점을 두었습니다.</br>
-                                        이 프로젝트는 개발자로서의 첫걸음이었던 만큼, 성장해나가는 과정 속에서 과거의 나와 비교할 수 있도록 코드는 업데이트하지 않고 원형 그대로 유지하고 있습니다.</br>
-                                        <span class="badge bg-secondary mt-4">RPG</span>
-                                        <span class="badge bg-secondary">C++</span>
-                                        <span class="badge bg-secondary">UnrealEngine4</span>
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="mt-2">
-                                <a href="projects/portfolio1/portfolio1.pdf" class="btn btn-outline-secondary btn-sm" download>📄 PDF 다운로드</a>
-                            </div>
-                        </div>
-
-                    </div>
-                    
-                </div>
-            </section>
-            <hr class="m-0" />
-
-            <!-- Education-->
-            <section class="resume-section" id="education">
-                <div class="resume-section-content">
-                    <h2 class="mb-5">Education</h2>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0">고려대학교</h3>
-                            <div class="subheading mb-3">석사 졸업</div>
-                            <div>뇌공학 전공</div>
-                            <p>학점: 4.13/4.5</p>
-                        </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2020.03 ~ 2022.08</span></div>
-                    </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0">순천대학교</h3>
-                            <div class="subheading mb-3">학사 졸업</div>
-                            <div>전기공학 전공</div>
-                            <p>학점: 4.22/4.5</p>
-                        </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2014.03 ~ 2020.02</span></div>
-                    </div>
-                </div>
-            </section>
-            <hr class="m-0" />
-
-            <!-- Skills-->
-            <section class="resume-section" id="skills">
-                <div class="resume-section-content">
-                    <h2 class="mb-5">Skills</h2>
-                    <h4 class="text-primary">Programming Languages</h4>
-                    <ul class="fa-ul">
-                        <li>
-                            <span class="fa-li"><i class="fas fa-check"></i></span>
-                            <strong>C++</strong>
-                        </li>
-                        <li>
-                            <span class="fa-li"><i class="fas fa-check"></i></span>
-                            Python
-                        </li>
-                        <li>
-                            <span class="fa-li"><i class="fas fa-check"></i></span>
-                            Kotlin
-                        </li>
-                    </ul>
-                    <h4 class="text-primary mt-5 mb-2">Tools</h4>
-                    <ul class="fa-ul">
-                        <li>
-                            <span class="fa-li"><i class="fas fa-check"></i></span>
-                            <strong>UnrealEngine</strong>
-                        </li>
-                        <li>
-                            <span class="fa-li"><i class="fas fa-check"></i></span>
-                            AndroidStudio
-                        </li>
-                        <li>
-                            <span class="fa-li"><i class="fas fa-check"></i></span>
-                            TensorFlow
-                        </li>
-                        <li>
-                            <span class="fa-li"><i class="fas fa-check"></i></span>
-                            MATLAB
-                        </li>
-                        <li>
-                            <span class="fa-li"><i class="fas fa-check"></i></span>
-                            Docker
-                        </li>
-                    </ul>
-                </div>
-            </section>
-            <hr class="m-0" />
-            
-            <!-- additional_experience -->
-             <section class="resume-section" id="additional_experience">
-                <div class="resume-section-content">
-                    <h2 class="mb-5">Additional Experience</h2>
-                    <h4 class="text-primary mb-2">기술 관련 경험</h4>
-                        <ul>
-                            <li>Python 언어를 활용한 인공지능 프로젝트 수행 경험</li>
-                            <li>MATLAB 프로그램을 이용한 뇌파 분석 및 연구 경험</li>
-                            <li>리눅스 서버 운영 및 Docker, GitHub를 활용한 협업 개발 경험</li>
-                            <li>Arduino 및 Raspberry Pi를 활용한 하드웨어 프로젝트 수행</li>
-                            <li>뇌파 및 전기 신호 관련 지식 보유</li>
-                        </ul>
-
-                        <h4 class="text-primary mt-5">수상 내역</h4>
-                        <ul>
-                            <li>순천대학교 캡스톤 디자인 경진대회(포스터) 우수상(팀장) - 2019년</li>
-                            <li>순천대학교 창의설계 및 벤처 프로젝트 경진대회 동상(팀장) - 2018년</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-            <hr class="m-0" />
-
-            <!-- vision-goal -->
-            <section class="resume-section" id="vision-goal">
-                <div class="resume-section-content">
-                    <h2 class="mb-5">Vision & Goal</h2>
-                    <h4 class="text-primary mb-2">“우리는 함께 협력하며 도전을 이뤄낼 수 있다”</h4>
-                    <p>
-                        저는 이 문장을 삶의 철학처럼 여깁니다. 고등학교부터 대학원까지, 협력의 중요성을 몸소 체험해왔습니다.  
-                        동료들과 역할을 분담하고 자원을 공유하며, 어려운 상황도 함께 해결해낼 수 있었습니다.  
-                        협업은 단순한 분업을 넘어, 서로에게 자극을 주고 성장의 기회를 만들어주는 원동력이었습니다.  
-                        혼자서는 한계가 명확하지만, 함께라면 그 한계를 넘을 수 있다는 것을 저는 경험으로 확신합니다.
-                    </p>
-
-                    <h4 class="text-primary mb-2 mt-5">“늘 발전하고, 도전을 고집하는 개발자”</h4>
-                    <p>
-                        현재는 게임 개발의 기초부터 심화까지 폭넓게 학습하며, 실무 역량을 키우는 데 집중하고 있습니다.  
-                        앞으로는 프로그램 설계 능력과 최신 기술을 적극적으로 흡수하여, 팀에서 꼭 필요한 개발자로 성장하고 싶습니다.  
-                        궁극적으로는 뇌파 인터페이스와 같은 혁신 기술을 게임에 접목시켜, 업계에 새로운 패러다임을 제시하는 것이 저의 목표입니다.
-                    </p>
-
-                </div>
-            </section>
-            <hr class="m-0" />
-
-            <!-- publications -->
-            <section class="resume-section" id="publications">
-            <div class="resume-section-content">
-                <h2 class="mb-5">Publications</h2>
-
-                <h3 class="mb-4">Journal Articles <small>(*corresponding author, †equally contributing first authors)</small></h3>
-
-                <div class="publication-card">
-                <h4>Deep learning-based electroencephalic diagnosis of tinnitus symptom</h4>
-                <p class="journal">Frontiers in Human Neuroscience, 17:1126938</p>
-                <p class="authors">Hong ES†, Kim HS†, Hong SK, Pantazis D, Min BK*</p>
-                <p class="date">April 2023</p>
-                <a href="https://www.frontiersin.org/articles/10.3389/fnhum.2023.1126938/full" target="_blank">View Article</a>
-                </div>
-
-                <h3 class="mb-4 mt-5">Conference Papers <small>(*corresponding author)</small></h3>
-
-                <div class="publication-card">
-                <h4>Deep learning-based diagnosis of tinnitus using EEG signals</h4>
-                <p class="conference">The 10th International BCI Meeting, Brussels, Belgium</p>
-                <p class="authors">Min BK*, Hong ES, Kim HS, Hong SK, Pantazis D</p>
-                <p class="date">June 2023</p>
-                </div>
-
-                <div class="publication-card">
-                <h4>Improved working-memory performance by cross-frequency coupled transcranial alternating current stimulation...</h4>
-                <p class="conference">The 51st Annual Meeting of Society for Neuroscience, San Diego, USA</p>
-                <p class="authors">Park JC, Hong ES, Kim YK, Kwon JW, Seo JH, Kim HK, Min BK*</p>
-                <p class="date">November 2022</p>
-                </div>
-
-                <div class="publication-card">
-                <h4>Prefrontal EEG-based decoding of expectancy</h4>
-                <p class="conference">The 2nd Korea Artificial Intelligence Conference, Jeju, Korea</p>
-                <p class="authors">Hong ES, Hong KH, Min BK*</p>
-                <p class="date">September 2021</p>
-                </div>
-
-                <div class="publication-card">
-                <h4>수배전반 열화진단 원격 모니터링 시스템 개발</h4>
-                <p class="conference">제 49회 대한전기학회 하계학술대회, 평창, 대한민국</p>
-                <p class="authors">조건익, 김승현, 강선태, 장민석, 홍을석, 박철영, 김재현, 손성수</p>
-                <p class="date">August 2018</p>
-                </div>
-
-                <h3 class="mb-4 mt-5">학위 논문</h3>
-
-                <div class="publication-card">
-                <h4>Deep-learning-based Individual Identification of Tinnitus Symptoms Using Electroencephalographic Signals</h4>
-                <p class="conference">Korea University, M.S. Thesis</p>
-                <p class="authors">석사 학위: 뇌파 신호의 딥러닝 분석 기반 이명 환자 식별 연구</p>
-                <p class="date">August 2022</p>
-                </div>
-            </div>
-            </section>
-        </div>
-
-        <!-- Bootstrap core JS-->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-        <!-- Core theme JS-->
-        <script src="js/scripts.js"></script>
-    </body>
+    <footer>
+      © 2026 RunStack. Contact: <a href="mailto:ghddmftjr@gmail.com">ghddmftjr@gmail.com</a>
+    </footer>
+  </main>
+</body>
 </html>

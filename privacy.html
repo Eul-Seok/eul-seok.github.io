@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RunStack 개인정보처리방침 (Privacy Policy)</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1018;
+      --card: #141c29;
+      --border: #253247;
+      --text: #eef3fa;
+      --muted: #9eb0c7;
+      --accent: #00e676;
+      --cyan: #22d3ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    h1 { font-size: 30px; margin: 0 0 6px; }
+    .meta { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    h2 { font-size: 18px; margin: 0 0 10px; color: var(--accent); }
+    p, li { color: var(--muted); font-size: 15px; }
+    ul { margin: 8px 0 0; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--cyan); }
+    .nav { margin-bottom: 20px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="nav"><a href="./index.html">← RunStack 홈</a> · <a href="./terms.html">서비스 약관</a></div>
+    <h1>RunStack 개인정보처리방침 (Privacy Policy)</h1>
+    <p class="meta">시행일 / Effective Date: 2026-11-27 · 문의 / Contact: <a href="mailto:ghddmftjr@gmail.com">ghddmftjr@gmail.com</a></p>
+
+    <section>
+      <h2>1. 수집하는 정보 및 이용 목적 (Information We Collect &amp; Purpose)</h2>
+      <p>RunStack(패키지 ID: <code>com.aistudio.runstack.rxvn</code>)은 러닝 기록 측정 및 계정 연동을 위해 다음 정보를 처리합니다.</p>
+      <ul>
+        <li><strong>Google 계정 인증 정보 (Firebase Authentication)</strong>: Google 로그인 시 이메일 주소, 표시 이름, 프로필 이미지 URL, 고유 식별자(UID)를 수집하여 사용자 인증, 프로필 표시 및 구독/계정 상태 동기화에 사용합니다.</li>
+        <li><strong>위치 및 센서 데이터 (Location &amp; Fitness Telemetry)</strong>: 사용자가 러닝 측정을 시작한 동안(백그라운드 포그라운드 서비스 포함) GPS 좌표(위도, 경도, 고도), 기압계 센서, 이동 거리, 속도/페이스, 케이던스 데이터를 수집하여 경로 지도, 구간 스플릿, 고도 프로필을 생성합니다.</li>
+        <li><strong>사진 및 카메라 (선택 기능)</strong>: 인증샷 스튜디오 기능 사용 시 사용자가 선택한 사진 또는 촬영한 이미지는 기기 내부에서만 카드 합성·투명 스티커 생성에 사용되며 외부 서버로 업로드되지 않습니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. 데이터 보관 및 보안 (Data Storage &amp; Security)</h2>
+      <ul>
+        <li>러닝 상세 경로와 운동 기록은 사용자 기기 내부 저장소(Room DB)에 저장됩니다.</li>
+        <li>사용자 계정 프로필, 멤버십 상태 및 요약 동기화 정보는 Google Cloud Firestore 보안 규칙에 따라 본인 계정(UID)으로만 접근 가능하도록 격리 저장됩니다.</li>
+        <li>모든 네트워크 통신은 HTTPS/TLS 암호화 구간을 통해 전송됩니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. 제3자 서비스 연동 (Third-Party Services)</h2>
+      <p>RunStack은 안정적인 인증, 결제, 지도 및 광고 제공을 위해 다음 Google 및 공개 서비스 SDK를 사용합니다.</p>
+      <ul>
+        <li><strong>Google Firebase Authentication &amp; Cloud Firestore</strong>: Google 로그인 인증 및 사용자 데이터 동기화 (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a>)</li>
+        <li><strong>Google Play Billing</strong>: RunStack Pro 멤버십 정기 결제 처리</li>
+        <li><strong>Google Mobile Ads (AdMob)</strong>: 무료 사용자 대상 배너/전면 광고 제공 (Pro 구독 시 광고 비활성화)</li>
+        <li><strong>Esri / OpenStreetMap 공개 지도 타일</strong>: 주행 경로 지도 배경 타일 표시</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. 이용자의 권리 및 데이터 삭제 요청 (Your Rights &amp; Data Deletion)</h2>
+      <ul>
+        <li>앱 내 러닝 상세 화면에서 개별 러닝 기록을 즉시 삭제할 수 있으며, 설정 화면에서 언제든 로그아웃할 수 있습니다.</li>
+        <li>계정 및 서버에 저장된 모든 데이터의 영구 삭제를 원하실 경우 <a href="mailto:ghddmftjr@gmail.com">ghddmftjr@gmail.com</a>으로 요청하시면 지체 없이 처리해 드립니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. English Summary</h2>
+      <p>
+        RunStack uses Google Sign-In (Firebase Authentication) to authenticate users via email, display name, and user ID, and Cloud Firestore to sync user profile and subscription metadata. GPS location and barometric elevation data are collected strictly during user-initiated running sessions to render routes, pace splits, and elevation profiles. Selected photos in the Share Studio are processed locally on-device. To request account or data deletion, contact <a href="mailto:ghddmftjr@gmail.com">ghddmftjr@gmail.com</a>.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
