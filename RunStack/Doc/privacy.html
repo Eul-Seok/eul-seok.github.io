@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RunStack 개인정보처리방침 (Privacy Policy)</title>
+  <link rel="canonical" href="https://eul-seok.github.io/RunStack/Doc/privacy.html" />
   <style>
     :root {
       color-scheme: dark;
@@ -47,52 +48,54 @@
 </head>
 <body>
   <main>
-    <div class="nav"><a href="./index.html">← RunStack 홈</a> · <a href="./terms.html">서비스 약관</a></div>
+    <div class="nav"><a href="./index.html">← RunStack 홈</a> · <a href="./terms.html">서비스 이용약관</a></div>
     <h1>RunStack 개인정보처리방침 (Privacy Policy)</h1>
-    <p class="meta">시행일 / Effective Date: 2026-11-27 · 문의 / Contact: <a href="mailto:infpdeveloper@gmail.com">infpdeveloper@gmail.com</a></p>
+    <p class="meta">시행일 / Effective Date: 2026-12-03 · 문의 / Contact: <a href="mailto:infpdeveloper@gmail.com">infpdeveloper@gmail.com</a></p>
 
     <section>
       <h2>1. 수집하는 정보 및 이용 목적 (Information We Collect &amp; Purpose)</h2>
-      <p>RunStack(패키지 ID: <code>com.aistudio.runstack.rxvn</code>)은 러닝 기록 측정 및 계정 연동을 위해 다음 정보를 처리합니다.</p>
+      <p>RunStack(패키지 ID: <code>com.aistudio.runstack.rxvn</code>)은 러닝 기록 측정, 계정 연동 및 다중 기기 동기화를 위해 다음 정보를 처리합니다.</p>
       <ul>
-        <li><strong>Google 계정 인증 정보 (Firebase Authentication)</strong>: Google 로그인 시 이메일 주소, 표시 이름, 프로필 이미지 URL, 고유 식별자(UID)를 수집하여 사용자 인증, 프로필 표시 및 구독/계정 상태 동기화에 사용합니다.</li>
-        <li><strong>위치 및 센서 데이터 (Location &amp; Fitness Telemetry)</strong>: 사용자가 러닝 측정을 시작한 동안(백그라운드 포그라운드 서비스 포함) GPS 좌표(위도, 경도, 고도), 기압계 센서, 이동 거리, 속도/페이스, 케이던스 데이터를 수집하여 경로 지도, 구간 스플릿, 고도 프로필을 생성합니다.</li>
+        <li><strong>Google 계정 인증 정보 (Firebase Authentication)</strong>: Google 로그인 시 이메일 주소, 표시 이름, 프로필 이미지 URL, 고유 식별자(UID)를 수집하여 사용자 인증, 프로필 표시 및 구독·계정 상태 동기화에 사용합니다.</li>
+        <li><strong>위치 및 센서·운동 기록 데이터 (Location &amp; Fitness Telemetry)</strong>: 사용자가 러닝 측정을 시작한 동안(백그라운드 포그라운드 서비스 포함) GPS 좌표(위도, 경도, 고도), 기압계 센서, 이동 거리, 시간, 페이스, 스플릿, 케이던스, 소모 칼로리 및 사용자가 작성한 러닝 메모·목표·측정 설정을 수집·처리합니다.</li>
         <li><strong>사진 및 카메라 (선택 기능)</strong>: 인증샷 스튜디오 기능 사용 시 사용자가 선택한 사진 또는 촬영한 이미지는 기기 내부에서만 카드 합성·투명 스티커 생성에 사용되며 외부 서버로 업로드되지 않습니다.</li>
       </ul>
     </section>
 
     <section>
-      <h2>2. 데이터 보관 및 보안 (Data Storage &amp; Security)</h2>
+      <h2>2. 데이터 보관 및 클라우드 동기화 (Data Storage, Sync &amp; Security)</h2>
       <ul>
-        <li>러닝 상세 경로와 운동 기록은 사용자 기기 내부 저장소(Room DB)에 저장됩니다.</li>
-        <li>사용자 계정 프로필, 멤버십 상태 및 요약 동기화 정보는 Google Cloud Firestore 보안 규칙에 따라 본인 계정(UID)으로만 접근 가능하도록 격리 저장됩니다.</li>
+        <li>러닝 기록과 GPX 경로, 목표, 측정 설정은 빠른 오프라인 조회를 위해 기기 내부 저장소(Room DB / 로컬 설정)에 저장되며, 로그인된 계정의 기기 간 복원 및 백업을 위해 Google Cloud Firestore(<code>users/{uid}</code> 하위 경로)에 동기화됩니다.</li>
+        <li>Cloud Firestore의 모든 사용자 프로필, 러닝 기록(압축 GPX 포함), 목표 및 설정 데이터는 보안 규칙에 따라 본인 계정(UID)으로 인증된 요청만 접근할 수 있도록 엄격히 격리됩니다.</li>
         <li>모든 네트워크 통신은 HTTPS/TLS 암호화 구간을 통해 전송됩니다.</li>
       </ul>
     </section>
 
     <section>
       <h2>3. 제3자 서비스 연동 (Third-Party Services)</h2>
-      <p>RunStack은 안정적인 인증, 결제, 지도 및 광고 제공을 위해 다음 Google 및 공개 서비스 SDK를 사용합니다.</p>
+      <p>RunStack은 안정적인 인증, 클라우드 동기화, 결제, 지도 및 광고 제공을 위해 다음 서비스 SDK를 사용합니다.</p>
       <ul>
-        <li><strong>Google Firebase Authentication &amp; Cloud Firestore</strong>: Google 로그인 인증 및 사용자 데이터 동기화 (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a>)</li>
-        <li><strong>Google Play Billing</strong>: RunStack Pro 멤버십 정기 결제 처리</li>
+        <li><strong>Google Firebase Authentication &amp; Cloud Firestore</strong>: Google 로그인 인증, 사용자 프로필·러닝 기록·목표·설정 클라우드 백업 및 동기화 (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a>)</li>
+        <li><strong>Google Play Billing</strong>: RunStack Pro 멤버십 정기 결제 및 구독 상태 확인</li>
         <li><strong>Google Mobile Ads (AdMob)</strong>: 무료 사용자 대상 배너/전면 광고 제공 (Pro 구독 시 광고 비활성화)</li>
         <li><strong>Esri / OpenStreetMap 공개 지도 타일</strong>: 주행 경로 지도 배경 타일 표시</li>
       </ul>
     </section>
 
-    <section>
-      <h2>4. 이용자의 권리 및 데이터 삭제 요청 (Your Rights &amp; Data Deletion)</h2>
+    <section id="account-deletion">
+      <h2>4. 이용자의 권리 및 계정·데이터 삭제 (Account &amp; Data Deletion)</h2>
       <ul>
-        <li>앱 내 러닝 상세 화면에서 개별 러닝 기록을 즉시 삭제할 수 있으며, 설정 화면에서 언제든 로그아웃할 수 있습니다.</li>
-        <li>계정 및 서버에 저장된 모든 데이터의 영구 삭제를 원하실 경우 <a href="mailto:infpdeveloper@gmail.com">infpdeveloper@gmail.com</a>으로 요청하시면 지체 없이 처리해 드립니다.</li>
+        <li><strong>개별 기록 삭제 및 로그아웃</strong>: 앱 내 러닝 상세 화면 또는 기록 목록에서 개별 러닝 기록을 즉시 삭제할 수 있으며(클라우드 동기화 데이터에도 반영), 설정 화면에서 언제든 로그아웃할 수 있습니다.</li>
+        <li><strong>앱 내 계정 및 전체 데이터 영구 삭제 (회원 탈퇴)</strong>: 앱 내 <strong>설정 → 계정 정보 → 계정 및 데이터 삭제</strong>를 실행하면 Cloud Firestore에 저장된 계정 프로필·모든 러닝 백업 기록·목표/측정 설정, 기기 내 저장 데이터, 그리고 Firebase 인증 계정이 즉시 영구 삭제됩니다.</li>
+        <li><strong>웹/이메일을 통한 계정 및 데이터 삭제 요청</strong>: 앱을 삭제했거나 직접 삭제가 어려운 경우 가입하신 Google 계정 이메일과 함께 <a href="mailto:infpdeveloper@gmail.com">infpdeveloper@gmail.com</a>으로 삭제를 요청하시면 본인 확인 후 영업일 기준 7일 이내에 서버에 저장된 모든 데이터를 영구 삭제해 드립니다.</li>
+        <li><strong>정기 결제 해지 안내</strong>: 계정 삭제와 별도로 Google Play 스토어를 통해 결제 중인 정기 구독은 <a href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer">Google Play 구독 관리</a>에서 직접 해지하셔야 다음 결제가 청구되지 않습니다.</li>
       </ul>
     </section>
 
     <section>
       <h2>5. English Summary</h2>
       <p>
-        RunStack uses Google Sign-In (Firebase Authentication) to authenticate users via email, display name, and user ID, and Cloud Firestore to sync user profile and subscription metadata. GPS location and barometric elevation data are collected strictly during user-initiated running sessions to render routes, pace splits, and elevation profiles. Selected photos in the Share Studio are processed locally on-device. To request account or data deletion, contact <a href="mailto:infpdeveloper@gmail.com">infpdeveloper@gmail.com</a>.
+        RunStack uses Google Sign-In (Firebase Authentication) to authenticate users via email, display name, profile photo URL, and UID, and Cloud Firestore to isolate and sync user profiles, running records (including compressed GPX routes, pace splits, elevation, and journal notes), goals, and measurement settings per authenticated user. GPS location and barometric elevation data are collected strictly during user-initiated running sessions. Selected photos in the Share Studio are processed locally on-device. You can permanently delete your account and all synced cloud/local data directly inside the app via <strong>Settings &rarr; Account Info &rarr; Delete Account &amp; Data</strong>, or request deletion anytime at <a href="mailto:infpdeveloper@gmail.com">infpdeveloper@gmail.com</a>.
       </p>
     </section>
   </main>
