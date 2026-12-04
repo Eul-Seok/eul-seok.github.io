@@ -1,0 +1,29 @@
+{
+  "updatedAt": "2026-12-04",
+  "announcements": [
+    {
+      "id": "v1_0_7_service_hub",
+      "badge": "NEW · v1.0.7",
+      "badgeType": "update",
+      "title": "서비스 안내 허브 및 달력 날짜 복원 적용",
+      "date": "2026.12.04",
+      "summary": "• 설정 화면에서 공지·업데이트, 자주 묻는 질문, 1:1 문의, 약관 및 정책을 바로 확인할 수 있습니다.\n• 기록 탭 달력에서 특정 날짜의 러닝 상세를 확인한 뒤 뒤로 돌아와도 선택한 날짜가 그대로 유지됩니다."
+    },
+    {
+      "id": "cloud_sync_and_deletion",
+      "badge": "동기화 · 계정",
+      "badgeType": "info",
+      "title": "Google 계정 클라우드 백업 및 계정 삭제 지원",
+      "date": "안내",
+      "summary": "• 로그인한 Google 계정으로 러닝 기록, GPX 경로, 주간 목표, 측정 설정 및 RunStack Pro 상태가 안전하게 동기화됩니다.\n• 설정 > 계정 정보에서 언제든 계정과 데이터를 영구 삭제할 수 있습니다."
+    },
+    {
+      "id": "studio_and_assist",
+      "badge": "러닝 스튜디오",
+      "badgeType": "feature",
+      "title": "AI 인물 누끼 인증샷 · 메트로놈 · 음성 코치",
+      "date": "주요 기능",
+      "summary": "• AI 인물 분리(Depth) 인증샷 프리셋과 SNS 포토 카드 템플릿을 제공합니다.\n• 한국어·영어 구간 페이스 음성 코치와 170~185+ SPM 케이덴스 메트로놈을 지원합니다."
+    }
+  ]
+}

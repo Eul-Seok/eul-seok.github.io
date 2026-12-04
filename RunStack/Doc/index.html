@@ -69,6 +69,18 @@
     }
     footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
     a { color: var(--cyan); }
+    .notice-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .notice-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(0, 230, 118, 0.14);
+      color: var(--accent);
+    }
+    .notice-date { font-size: 12px; color: var(--muted); }
+    .notice-summary { white-space: pre-line; margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -89,6 +101,26 @@
       </ul>
     </section>
 
+    <section class="card" id="announcements">
+      <h2>공지 사항 · 업데이트 (Announcements)</h2>
+      <ul id="announcements-list">
+        <li><strong>v1.0.7 — 서비스 안내 허브 &amp; 달력 날짜 유지</strong>: 설정 화면에 공지·업데이트, FAQ, 1:1 문의, 약관 및 정책 허브를 통합했고, 기록 탭 달력에서 러닝 상세 확인 후 뒤로 돌아와도 선택한 날짜를 유지하도록 개선했습니다.</li>
+        <li><strong>Google 계정 클라우드 동기화 및 계정 삭제</strong>: 러닝 기록·GPX 경로·주간 목표·설정·멤버십 상태를 계정에 자동 백업하며, 설정 &gt; 계정 정보에서 계정 및 데이터를 직접 삭제할 수 있습니다.</li>
+        <li><strong>AI 인물 누끼 인증샷 &amp; 러닝 어시스트</strong>: 깊이감 인물 분리 인증샷 프리셋, SNS 포토 카드 템플릿, 한국어·영어 구간 페이스 음성 코치, 케이덴스 메트로놈을 제공합니다.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="faq">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <ul>
+        <li><strong>화면이 꺼진 상태에서도 GPS 거리가 기록되나요?</strong><br />네. 포그라운드 위치 서비스로 측정됩니다. 기기 배터리 절전 모드가 켜져 있으면 위치 수집이 제한될 수 있으므로 배터리 설정을 '제한 없음'으로 권장합니다.</li>
+        <li><strong>고도 상승량은 어떻게 계산되나요?</strong><br />기압계 센서 변화량과 GPS 해발고도(MSL) 보정을 결합하여 노이즈를 줄인 상승량을 계산합니다.</li>
+        <li><strong>기기를 변경하면 기존 기록이 복원되나요?</strong><br />동일한 Google 계정으로 로그인하면 클라우드에 동기화된 러닝 기록, GPX 경로, 목표 및 설정이 자동 복원됩니다.</li>
+        <li><strong>GPX 내보내기/가져오기를 지원하나요?</strong><br />러닝 상세 화면에서 GPX 파일 내보내기가 가능하며, 일지 화면 상단에서 외부 <code>.gpx</code> 파일을 불러올 수 있습니다.</li>
+        <li><strong>RunStack Pro 해지 및 계정 삭제는 어떻게 하나요?</strong><br />정기 결제는 Google Play 스토어에서 해지할 수 있고, 계정 및 데이터 영구 삭제는 앱 내 설정 &gt; 계정 정보에서 바로 진행할 수 있습니다.</li>
+      </ul>
+    </section>
+
     <section class="card">
       <h2>앱 정보 · App Information</h2>
       <ul>
@@ -102,11 +134,68 @@
       <a class="btn" href="./privacy.html">개인정보처리방침 (Privacy Policy)</a>
       <a class="btn secondary" href="./terms.html">서비스 이용약관 (Terms of Service)</a>
       <a class="btn secondary" href="./privacy.html#account-deletion">계정 및 데이터 삭제 안내</a>
+      <a class="btn secondary" href="#announcements">공지 사항</a>
+      <a class="btn secondary" href="#faq">자주 묻는 질문</a>
     </div>
 
     <footer>
       © 2026 RunStack. Contact: <a href="mailto:infpdeveloper@gmail.com">infpdeveloper@gmail.com</a>
     </footer>
   </main>
+  <script>
+    (function () {
+      var listEl = document.getElementById("announcements-list");
+      if (!listEl || typeof fetch !== "function") return;
+
+      fetch("./announcements.json", { cache: "no-cache" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (payload) {
+          var items = Array.isArray(payload) ? payload : payload && payload.announcements;
+          if (!Array.isArray(items) || items.length === 0) return;
+
+          var fragment = document.createDocumentFragment();
+          items.forEach(function (item) {
+            if (!item || !item.title || !item.summary) return;
+            var li = document.createElement("li");
+
+            var meta = document.createElement("div");
+            meta.className = "notice-meta";
+            if (item.badge) {
+              var pill = document.createElement("span");
+              pill.className = "notice-pill";
+              pill.textContent = item.badge;
+              meta.appendChild(pill);
+            }
+            var strong = document.createElement("strong");
+            strong.textContent = item.title;
+            meta.appendChild(strong);
+            if (item.date || item.dateLabel) {
+              var dateSpan = document.createElement("span");
+              dateSpan.className = "notice-date";
+              dateSpan.textContent = "(" + (item.date || item.dateLabel) + ")";
+              meta.appendChild(dateSpan);
+            }
+            li.appendChild(meta);
+
+            var body = document.createElement("div");
+            body.className = "notice-summary";
+            body.textContent = item.summary;
+            li.appendChild(body);
+
+            fragment.appendChild(li);
+          });
+
+          if (fragment.childNodes.length > 0) {
+            listEl.replaceChildren(fragment);
+          }
+        })
+        .catch(function () {
+          // Keep static fallback HTML if offline or local file preview
+        });
+    })();
+  </script>
 </body>
 </html>
